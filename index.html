@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Detective | Official Game Page</title>
+    <meta name="description" content="Step into the paws of a master sleuth in Pet Detective. Download on Google Play and join our Discord community!">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Outfit', 'sans-serif'],
+                        body: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    animation: {
+                        'blob': 'blob 10s infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-16px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #050814;
+            color: #f8fafc;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .glass-card {
+            background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glow-play {
+            box-shadow: 0 0 28px rgba(16, 185, 129, 0.35);
+            transition: all 0.3s ease;
+        }
+        .glow-play:hover {
+            box-shadow: 0 0 42px rgba(16, 185, 129, 0.65);
+            transform: translateY(-2px);
+        }
+
+        .glow-discord {
+            box-shadow: 0 0 28px rgba(88, 101, 242, 0.35);
+            transition: all 0.3s ease;
+        }
+        .glow-discord:hover {
+            box-shadow: 0 0 42px rgba(88, 101, 242, 0.65);
+            transform: translateY(-2px);
+        }
+
+        .grid-pattern {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #34d399 0%, #38bdf8 50%, #818cf8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="relative min-h-screen grid-pattern selection:bg-emerald-500/30 selection:text-emerald-200">
+
+    <!-- Ambient Animated Background Blobs -->
+    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+        <div class="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] rounded-full bg-emerald-600/20 blur-[120px] animate-blob"></div>
+        <div class="absolute top-[20%] right-[-10%] w-[500px] h-[500px] rounded-full bg-indigo-600/20 blur-[120px] animate-blob" style="animation-delay: 2s;"></div>
+        <div class="absolute bottom-[-10%] left-[25%] w-[600px] h-[600px] rounded-full bg-sky-600/15 blur-[130px] animate-blob" style="animation-delay: 4s;"></div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="fixed top-0 w-full z-50 glass-card border-t-0 border-x-0 border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-indigo-500 flex items-center justify-center shadow-lg shadow-emerald-500/20 group-hover:scale-105 transition">
+                    <i class="fa-solid fa-magnifying-glass text-slate-950 text-lg"></i>
+                </div>
+                <div>
+                    <span class="font-display font-black text-xl tracking-wide text-white block leading-none">PET DETECTIVE</span>
+                    <span class="text-[10px] font-semibold tracking-widest text-emerald-400 uppercase">By Syvoratech</span>
+                </div>
+            </a>
+
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                <a href="#features" class="hover:text-white transition">Features</a>
+                <a href="#community" class="hover:text-white transition">Community</a>
+                <a href="https://play.google.com/store/apps/details?id=com.syvoratech.petdetective" target="_blank" rel="noopener noreferrer" 
+                   class="px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/10 transition flex items-center gap-2">
+                    <i class="fa-brands fa-google-play text-emerald-400"></i> Play Now
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-36 pb-20 md:pt-44 md:pb-28 px-6">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-14 items-center">
+            
+            <!-- Left Content -->
+            <div class="text-center lg:text-left">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card border border-emerald-500/30 text-emerald-300 text-xs font-semibold tracking-wider uppercase mb-6">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                    Now Available on Android
+                </div>
+
+                <h1 class="font-display font-black text-5xl sm:text-6xl lg:text-7xl leading-[1.08] tracking-tight text-white mb-6">
+                    Follow the Clues. <br>
+                    <span class="text-gradient">Save Every Pet.</span>
+                </h1>
+
+                <p class="text-slate-300 text-lg sm:text-xl leading-relaxed max-w-xl mx-auto lg:mx-0 mb-10">
+                    Step into the ultimate mystery adventure. Track hidden pawprints, crack clever puzzles, and become the legendary <strong class="text-white">Pet Detective</strong>.
+                </p>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                    <a href="https://play.google.com/store/apps/details?id=com.syvoratech.petdetective" 
+                       target="_blank" rel="noopener noreferrer"
+                       class="glow-play w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-400 text-slate-950 font-display font-extrabold text-lg flex items-center justify-center gap-3">
+                        <i class="fa-brands fa-google-play text-2xl"></i>
+                        <span>Get it on Google Play</span>
+                    </a>
+
+                    <a href="https://discord.gg/86qbeQ9em" 
+                       target="_blank" rel="noopener noreferrer"
+                       class="glow-discord w-full sm:w-auto px-8 py-4 rounded-2xl bg-[#5865F2] hover:bg-[#4752C4] text-white font-display font-bold text-lg flex items-center justify-center gap-3">
+                        <i class="fa-brands fa-discord text-2xl"></i>
+                        <span>Join Our Discord</span>
+                    </a>
+                </div>
+
+                <!-- Trust Badges -->
+                <div class="mt-10 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-sm text-slate-400">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-shield-halved text-emerald-400"></i>
+                        <span>Official Syvoratech Release</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-users text-indigo-400"></i>
+                        <span>Active Detective Community</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Visual Showcase Card -->
+            <div class="relative flex justify-center">
+                <div class="relative w-full max-w-md animate-float">
+                    <!-- Decorative Outer Glow -->
+                    <div class="absolute -inset-1 rounded-[2.5rem] bg-gradient-to-r from-emerald-500 via-sky-500 to-indigo-500 opacity-35 blur-2xl"></div>
+                    
+                    <div class="relative glass-card rounded-[2.5rem] p-8 border border-white/15 shadow-2xl overflow-hidden">
+                        <div class="absolute top-0 right-0 w-40 h-40 bg-emerald-500/10 rounded-full blur-3xl"></div>
+                        
+                        <div class="flex items-center justify-between mb-8">
+                            <span class="px-3 py-1 rounded-full bg-white/10 text-xs font-semibold text-emerald-300 tracking-wide">CASE #001</span>
+                            <div class="flex gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/80"></span>
+                            </div>
+                        </div>
+
+                        <div class="aspect-square rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 border border-white/10 flex flex-col items-center justify-center p-8 text-center relative overflow-hidden">
+                            <div class="w-28 h-28 rounded-3xl bg-gradient-to-br from-emerald-400 to-indigo-500 flex items-center justify-center shadow-2xl shadow-emerald-500/30 mb-6 rotate-3 hover:rotate-0 transition duration-500">
+                                <i class="fa-solid fa-paw text-slate-950 text-5xl"></i>
+                            </div>
+                            <h3 class="font-display font-black text-3xl text-white mb-2">Pet Detective</h3>
+                            <p class="text-slate-400 text-sm">Every pawprint tells a story. Can you solve them all?</p>
+                            
+                            <!-- Floating Badge -->
+                            <div class="mt-6 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-bold">
+                                <i class="fa-solid fa-bolt"></i> Tap to Start Investigation
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-24 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="font-display font-black text-3xl sm:text-5xl text-white mb-4">
+                    Why You'll Love <span class="text-gradient">The Chase</span>
+                </h2>
+                <p class="text-slate-400 text-lg">
+                    Designed for sharp eyes, curious minds, and everyone who loves a great mystery.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Feature 1 -->
+                <div class="glass-card p-8 rounded-3xl border border-white/10 hover:border-emerald-500/40 transition duration-300 group">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-500/15 border border-emerald-500/20 flex items-center justify-center text-emerald-400 text-2xl mb-6 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-magnifying-glass-location"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">Thrilling Investigations</h3>
+                    <p class="text-slate-400 leading-relaxed">
+                        Search carefully crafted scenes, spot sneaky clues, and piece together every mystery before the trail goes cold.
+                    </p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="glass-card p-8 rounded-3xl border border-white/10 hover:border-sky-500/40 transition duration-300 group">
+                    <div class="w-14 h-14 rounded-2xl bg-sky-500/15 border border-sky-500/20 flex items-center justify-center text-sky-400 text-2xl mb-6 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-puzzle-piece"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">Clever Challenges</h3>
+                    <p class="text-slate-400 leading-relaxed">
+                        Test your observation skills with escalating puzzles that keep every level fresh, fun, and deeply rewarding.
+                    </p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="glass-card p-8 rounded-3xl border border-white/10 hover:border-indigo-500/40 transition duration-300 group">
+                    <div class="w-14 h-14 rounded-2xl bg-indigo-500/15 border border-indigo-500/20 flex items-center justify-center text-indigo-400 text-2xl mb-6 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">Community Events</h3>
+                    <p class="text-slate-400 leading-relaxed">
+                        Share strategies, report discoveries, get sneak peeks of upcoming updates, and hang out with fellow detectives on Discord.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Discord Community CTA Banner -->
+    <section id="community" class="py-20 px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="relative rounded-[2.5rem] overflow-hidden glass-card border border-[#5865F2]/30 p-10 sm:p-14 text-center">
+                <div class="absolute inset-0 bg-gradient-to-br from-[#5865F2]/20 via-transparent to-emerald-500/10 pointer-events-none"></div>
+                
+                <div class="relative z-10">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-[#5865F2] flex items-center justify-center text-white text-3xl shadow-xl shadow-[#5865F2]/40 mb-6">
+                        <i class="fa-brands fa-discord"></i>
+                    </div>
+                    
+                    <h2 class="font-display font-black text-3xl sm:text-5xl text-white mb-4">
+                        Join the Detective HQ
+                    </h2>
+                    <p class="text-slate-300 text-lg max-w-2xl mx-auto mb-8">
+                        Connect directly with the Syvoratech team, chat with other players, drop your feedback, and be the first to hear about new cases and updates.
+                    </p>
+                    
+                    <a href="https://discord.gg/86qbeQ9em" 
+                       target="_blank" rel="noopener noreferrer"
+                       class="glow-discord inline-flex items-center gap-3 px-10 py-4 rounded-2xl bg-[#5865F2] hover:bg-[#4752C4] text-white font-display font-extrabold text-lg">
+                        <i class="fa-brands fa-discord text-2xl"></i>
+                        <span>Enter the Discord Server</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 py-10 px-6 mt-12">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-400">
+            <p>© <span id="year"></span> <strong class="text-white">Syvoratech</strong> — Pet Detective. All rights reserved.</p>
+            <div class="flex items-center gap-6">
+                <a href="https://play.google.com/store/apps/details?id=com.syvoratech.petdetective" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition">
+                    <i class="fa-brands fa-google-play mr-1"></i> Google Play
+                </a>
+                <a href="https://discord.gg/86qbeQ9em" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-400 transition">
+                    <i class="fa-brands fa-discord mr-1"></i> Discord
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
